@@ -1,0 +1,392 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guilherme Sbravatti Velho | Cineasta & Diretor de Arte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ------------------------------------
+           1. PALETA DE CORES (PASTEL, SEM ROSA)
+        ------------------------------------ */
+        :root {
+            --bg-principal: #F0FDF4;      /* Verde-hortelã esbranquiçado super suave */
+            --azul-vintage: #E0F2FE;      /* Azul pastel clássico do cinema anos 60 */
+            --amarelo-kawaii: #FEF08A;    /* Amarelo baunilha alegre e doce */
+            --verde-menta: #BBF7D0;       /* Verde pastel lúdico */
+            --creme-editorial: #FFFFFF;   /* Fundo dos cards e blocos de conteúdo */
+            --texto-principal: #1E293B;   /* Azul escuro ardósia para leitura confortável */
+            --borda-retro: #475569;        /* Linhas externas grossas estilo cartoon/kawaii */
+            --fonte-titulo: 'DM Serif Display', serif;
+            --fonte-corpo: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* ------------------------------------
+           2. ESTILOS GERAIS E TEXTURA ANALÓGICA
+        ------------------------------------ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            font-family: var(--fonte-corpo);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            /* Textura sutil simulando granulado analógico e ruído de película retrô */
+            background-image: radial-gradient(rgba(0,0,0,0.025) 1px, transparent 0);
+            background-size: 5px 5px;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: var(--fonte-titulo);
+            color: var(--texto-principal);
+            font-weight: 400;
+        }
+
+        /* Animações suaves de entrada (Apenas CSS) */
+        @keyframes fadeUpIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animar-elemento {
+            animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* ------------------------------------
+           3. NAVBAR PERSONALIZADA
+        ------------------------------------ */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid var(--borda-retro);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+        .nav-link {
+            font-weight: 700;
+            color: var(--texto-principal) !important;
+            text-transform: lowercase;
+            font-size: 1.05rem;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            color: #0284C7 !important; /* Destaque azul ao passar o mouse */
+            transform: scale(1.05);
+        }
+
+        /* ------------------------------------
+           4. HERO SECTION (EDITORIAL & CINEMA 60s)
+        ------------------------------------ */
+        .hero-section {
+            padding: 140px 0 80px 0;
+            background: linear-gradient(180deg, var(--azul-vintage) 0%, var(--bg-principal) 100%);
+            border-bottom: 3px dashed var(--borda-retro);
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+        .hero-badge {
+            font-family: var(--fonte-corpo);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background-color: var(--amarelo-kawaii);
+            display: inline-block;
+            padding: 8px 20px;
+            border: 3px solid var(--borda-retro);
+            border-radius: 30px;
+            box-shadow: 4px 4px 0px var(--borda-retro);
+        }
+
+        /* ------------------------------------
+           5. GRADE DE PROJETOS E COMPONENTES
+        ------------------------------------ */
+        .secao-titulo {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        .projeto-card {
+            background: var(--creme-editorial);
+            border: 3px solid var(--borda-retro);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0px var(--borda-retro);
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            overflow: hidden;
+        }
+        .projeto-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--borda-retro);
+        }
+        
+        /* Divs de altura fixa simulando imagens do portfólio */
+        .placeholder-imagem {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid var(--borda-retro);
+            position: relative;
+            background-color: #000;
+            overflow: hidden; /* Garante que o zoom da imagem não saia do card */
+        }
+        .placeholder-imagem a {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: hidden;
+        }
+        .placeholder-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.35); /* Zoom sutil para eliminar as bordas pretas nativas do YouTube */
+        }
+        
+        /* Ajuste específico para a foto do Vilarejo ir um pouco para a direita */
+        .img-posicao-vilarejo {
+            object-position: 63% center !important;
+        }
+
+        /* Cores exclusivas para cada miniatura simulada */
+        .cor-perfeicao { background-color: #BAE6FD; } /* Azul pastel vívido */
+        .cor-noites { background-color: #FEF08A; }     /* Amarelo sol suave */
+        .cor-vilarejo { background-color: #A7F3D0; }   /* Verde hortelã doce */
+
+        .badge-ano {
+            background-color: var(--texto-principal);
+            color: #FFFFFF;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        
+        .btn-retro-kawaii {
+            background-color: var(--amarelo-kawaii);
+            color: var(--texto-principal);
+            font-weight: 700;
+            border: 3px solid var(--borda-retro);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--borda-retro);
+            transition: all 0.15s ease-in-out;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-retro-kawaii:hover {
+            background-color: #FFFFFF;
+            color: var(--texto-principal);
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--borda-retro);
+        }
+
+        /* ------------------------------------
+           6. SEÇÃO SOBRE MIM (EDITORIAL BIO)
+        ------------------------------------ */
+        .sobre-section {
+            background-color: var(--azul-vintage);
+            border-top: 3px solid var(--borda-retro);
+            border-bottom: 3px solid var(--borda-retro);
+            padding: 90px 0;
+        }
+        .sobre-container {
+            background: #FFFFFF;
+            border: 3px solid var(--borda-retro);
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: 10px 10px 0px var(--borda-retro);
+        }
+
+        /* ------------------------------------
+           7. CONTATO E FOOTER
+        ------------------------------------ */
+        .contato-section {
+            padding: 90px 0;
+            background-color: var(--verde-menta);
+        }
+        .link-contato {
+            color: var(--texto-principal);
+            font-family: var(--fonte-titulo);
+            font-size: 2.2rem;
+            text-decoration: none;
+            display: inline-block;
+            margin: 15px 0;
+            border-bottom: 4px dashed var(--borda-retro);
+            transition: all 0.2s ease;
+        }
+        .link-contato:hover {
+            color: #0284C7;
+            transform: scale(1.02);
+        }
+        footer {
+            background-color: var(--texto-principal);
+            color: var(--bg-principal);
+            padding: 30px 0;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            border-top: 3px solid var(--borda-retro);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">🛸 <strong>g.s.v</strong> / cine</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projetos">projetos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">sobre mim</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero-section text-center animar-elemento">
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <span class="hero-badge mb-4">Cineasta & Diretor de Arte</span>
+                    <h1 class="hero-title mt-2">Guilherme Sbravatti Velho</h1>
+                    <p class="lead px-lg-5 text-muted">Construindo narrativas visuais marcantes, estéticas editoriais e universos analógicos texturizados.</p>
+                    <a href="#projetos" class="btn btn-retro-kawaii px-4 py-3 mt-3">Explorar Filmografia 🎬</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="secao-titulo fw-bold">Projetos em Destaque</h2>
+            <div style="width: 80px; height: 8px; background-color: var(--amarelo-kawaii); margin: 15px auto; border: 3px solid var(--borda-retro); border-radius: 10px;"></div>
+        </div>
+
+        <div class="row g-5 justify-content-center">
+            <!-- 1º CARD: PERFEIÇÃO -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card projeto-card h-100">
+                    <div class="placeholder-imagem cor-perfeicao">
+                        <a href="https://youtu.be/kGv3WF65lWA?si=H4KIDM-HTYnUw2lm" target="_blank">
+                            <img src="https://img.youtube.com/vi/kGv3WF65lWA/hqdefault.jpg" alt="Capa do filme Perfeição">
+                        </a>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h4 card-title mb-0">Perfeição</h3>
+                                <span class="badge badge-ano">2026</span>
+                            </div>
+                            <p class="card-text text-muted">Curta-metragem. Uma cuidadosa exploração estética sobre a simetria cotidiana e o preciosismo visual, empregando enquadramentos rigorosos.</p>
+                        </div>
+                        <a href="https://youtu.be/kGv3WF65lWA?si=H4KIDM-HTYnUw2lm" target="_blank" class="btn btn-retro-kawaii w-100 py-2.5 mt-4">Assistir Filme ⚡</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2º CARD: VILAREJO -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card projeto-card h-100">
+                    <div class="placeholder-imagem cor-vilarejo">
+                        <a href="https://youtu.be/0iTnaOFrjlY?si=Fg2RzSMqKp_g0jlM" target="_blank">
+                            <img class="img-posicao-vilarejo" src="https://img.youtube.com/vi/0iTnaOFrjlY/hqdefault.jpg" alt="Capa do videoclip Vilarejo">
+                        </a>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h4 card-title mb-0">videoclip Vilarejo</h3>
+                                <span class="badge badge-ano">2026</span>
+                            </div>
+                            <p class="card-text text-muted">Videoclipe. Uma imersão musical em um vilarejo cenográfico lúdico, composto com forte apelo de moda editorial retrô, grão analógico texturizado e atmosfera vintage.</p>
+                        </div>
+                        <a href="https://youtu.be/0iTnaOFrjlY?si=Fg2RzSMqKp_g0jlM" target="_blank" class="btn btn-retro-kawaii w-100 py-2.5 mt-4">Assistir Clipe 📺</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3º CARD: NOITES FAMINTAS -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card projeto-card h-100">
+                    <div class="placeholder-imagem cor-noites">
+                        <a href="https://youtu.be/9osc_t0_eiM?si=Nd3598sD967xbEzg" target="_blank">
+                            <img src="https://img.youtube.com/vi/9osc_t0_eiM/hqdefault.jpg" alt="Capa do filme Noites Famintas">
+                        </a>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h4 card-title mb-0">Noites Famintas</h3>
+                                <span class="badge badge-ano">2026</span>
+                            </div>
+                            <p class="card-text text-muted">Curta-metragem. Uma narrativa noturna lúdica e intrigante que brinca com o suspense clássico, redefinida sob uma paleta de cores pasteis marcantes e direção de arte vibrante.</p>
+                        </div>
+                        <a href="https://youtu.be/9osc_t0_eiM?si=Nd3598sD967xbEzg" target="_blank" class="btn btn-retro-kawaii w-100 py-2.5 mt-4">Assistir Filme 🌙</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="sobre-container text-center">
+                        <h2 class="fw-bold mb-4">Direção, Arte & Inspiração</h2>
+                        <p class="lead text-start text-muted mb-0">
+                            Acredito que o cinema se comunica primeiro através dos olhos. Para mim, a direção de arte não serve apenas para preencher o enquadramento, mas para construir uma identidade visual onde cores, texturas e composições ditam o tom da história antes mesmo do primeiro diálogo.
+
+Criar uma narrativa visual forte exige traduzir o charme tátil do cinema analógico e a sofisticação da estética editorial para telas modernas. Seja no preciosismo de um curta ou na atmosfera de um videoclipe, meu foco é o equilíbrio entre o lúdico e o meticuloso, transformando conceitos em universos visualmente impecáveis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contato-section text-center">
+        <div class="container">
+            <h2 class="fw-bold display-5 mb-3">Vamos criar juntos? 🎬</h2>
+            <p class="lead text-muted mb-4">Disponível para direções de arte, videoclipes, curtas e parcerias criativas.</p>
+            <div class="mt-2">
+                <a href="mailto:Guisvelho@gmail.com" class="link-contato d-block d-md-inline mx-md-4">Guisvelho@gmail.com</a>
+                <a href="https://instagram.com/seuinstagram" target="_blank" class="link-contato d-block d-md-inline mx-md-4">@Gui.sbravatti</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">© 2026 Guilherme Sbravatti Velho.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
